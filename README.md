@@ -2,8 +2,6 @@
 
 Aplikasi web trivia strategi sepak bola berbasis **PHP Native (REST API)**, **Vanilla JavaScript (HTML5/CSS3/SVG)**, dan **MySQL/MariaDB**. Kedua mode permainan berbagi satu basis data relasional teroptimasi yang dirancang untuk menampung **puluhan hingga ratusan ribu pemain sepak bola nyata** (pemain aktif maupun legenda) dari dataset **Transfermarkt (Kaggle)** dan **Wikidata**, serta siap diperbarui berkala lewat **API-Football / Sportmonks**.
 
-> **Catatan untuk AI Coding Assistant / Developer Selanjutnya:**  
-> Bacalah juga file [`AI_HANDOFF.md`](./AI_HANDOFF.md) untuk ringkasan cepat arsitektur, kontrak API, aturan bisnis terkunci, dan daftar pengembangan berikutnya sebelum memodifikasi kode.
 
 ---
 
