@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Large raw datasets (download manually from Kaggle & Wikidata into data/)
+data/*.csv
+data/*.zip
+data/*.json
+data/*.sql
+!data/.gitkeep
+!data/DATA_SOURCES.md
+
+# Logs & temporary files
+*.log
+logs/
+tmp/
+cache/
+
+# Dependencies & IDEs
+vendor/
+node_modules/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
