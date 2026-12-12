@@ -1,7 +1,6 @@
-# ⚽ Football Trivia Arena — Hexagon Possession Battle & Tic Tac Toe
+# Football Trivia Arena — Hexagon Possession Battle & Tic Tac Toe
 
-Aplikasi web trivia strategi sepak bola berbasis **PHP Native (REST API)**, **Vanilla JavaScript (HTML5/CSS3/SVG)**, dan **MySQL/MariaDB**. Kedua mode permainan berbagi satu basis data relasional teroptimasi yang dirancang untuk menampung **puluhan hingga ratusan ribu pemain sepak bola nyata** (pemain aktif maupun legenda) dari dataset **Transfermarkt (Kaggle)** dan **Wikidata**, serta siap diperbarui berkala lewat **API-Football / Sportmonks**.
-
+Aplikasi web trivia strategi sepak bola berbasis **PHP Native (REST API)**, **Vanilla JavaScript (HTML5/CSS3/SVG)**, dan **MySQL/MariaDB**. Kedua mode permainan berbagi satu basis data relasional 11 tabel yang dibangun dari dataset nyata **Transfermarkt (Kaggle)** dan **Wikidata**, serta dilengkapi skrip sinkronisasi berkala untuk **API-Football / Sportmonks**.
 
 ---
 
@@ -10,25 +9,24 @@ Aplikasi web trivia strategi sepak bola berbasis **PHP Native (REST API)**, **Va
 ### A. Football Hexagon — Possession Battle (31 Petak)
 Permainan strategi 2 pemain (**BLUES** vs **REDS**) pada papan heksagonal *pointy-top* 7 baris berpola **4–5–4–5–4–5–4** (total 31 petak).
 
-* **HUD Arena:** Menampilkan indikator giliran (titik hijau), *countdown timer* per tim (default 45 detik), skor gol tengah (`BLUES - REDS`), dan bar **POSSESSION (%)** yang bergeser dinamis mengikuti rasio penguasaan petak:
-  $$\text{Possession Blues} = \frac{\text{Hexa Blues}}{\text{Hexa Blues} + \text{Hexa Reds}} \times 100\%$$
+* **HUD Arena:** Menampilkan indikator giliran, *countdown timer* per tim (default 45 detik), skor total petak (`BLUES - REDS`), dan bar **POSSESSION (%)** yang bergeser dinamis mengikuti rasio penguasaan petak (`Hexa Blues / (Hexa Blues + Hexa Reds) × 100%`).
 * **5 Kategori Kriteria Petak:**
-  1. **Klub** (`club`) — ikon jersey 👕
-  2. **Negara & Konfederasi FIFA** (`country`, `confederation`) — ikon bendera 🏳️ (misal: IRL, SCO, POR, CONCACAF, UEFA)
-  3. **Pelatih** (`manager`) — ikon pelatih 👔 (*"Managed by Mourinho, Guardiola, Wenger..."*)
-  4. **Liga Domestik** (`league`) — ikon stadion 🏟️ (*Premier League, La Liga, Turkish Super Lig, dll.*)
-  5. **Trofi & Penghargaan Mayor** (`achievement`) — ikon piala 🏆 (*UCL, World Cup, Euro, Ballon d'Or, dll.*)
-* **Mekanisme Klaim & Sebaran Berantai (*Flood-Fill BFS*):**
-  1. Pemain aktif mengklik **1 petak target** lalu memilih nama pemain bola melalui *live autocomplete*.
+  1. **Klub** (`club`)
+  2. **Negara & Konfederasi FIFA** (`country`, `confederation`, misal: IRL, SCO, POR, CONCACAF, UEFA)
+  3. **Pelatih** (`manager`, misal: Mourinho, Guardiola, Wenger)
+  4. **Liga Domestik** (`league`, misal: Premier League, La Liga, Turkish Super Lig)
+  5. **Trofi & Penghargaan Mayor** (`achievement`, misal: UCL, World Cup, Euro, Ballon d'Or)
+* **Mekanisme Klaim & Sebaran Berantai (Flood-Fill BFS):**
+  1. Pemain aktif mengklik 1 petak target lalu memilih nama pemain bola melalui *live autocomplete*.
   2. Backend (`api/validate_move.php`) memvalidasi kecocokan pemain bola tersebut. Jika salah, giliran langsung berpindah ke lawan.
-  3. Jika benar, petak target langsung diklaim, lalu algoritma **Breadth-First Search (BFS)** memeriksa 6 sisi tetangga yang bersinggungan secara geometris. Setiap petak tetangga netral yang kriterianya **juga dipenuhi oleh pemain bola yang sama** otomatis ikut terklaim secara berantai (*flood-fill*).
+  3. Jika benar, petak target diklaim, lalu algoritma **Breadth-First Search (BFS)** memeriksa 6 sisi tetangga yang bersinggungan secara geometris. Setiap petak tetangga netral yang kriterianya juga dipenuhi pemain yang sama ikut terklaim secara berantai (*flood-fill*).
 * **Aturan Skor & Anti-Spam:**
-  * Skor masing-masing tim adalah **total jumlah petak heksagon** yang dikuasai (maksimal 31 petak).
-  * Satu nama pemain bola hanya boleh dipakai **1 kali** dalam satu pertandingan.
-  * Default aturan (dapat diubah di `.env`): `HEX_SPREAD_MODE=flood_fill` (opsi lain: `one_layer`) dan `HEX_ALLOW_STEAL=false` (opsi lain: `true` agar bisa merebut petak lawan).
+  * Skor tiap tim adalah total petak heksagon yang dikuasai (maksimal 31 petak).
+  * Satu nama pemain bola hanya boleh dipakai 1 kali dalam satu pertandingan.
+  * Aturan default (dapat diubah di `.env`): `HEX_SPREAD_MODE=flood_fill` (opsi lain: `one_layer`) dan `HEX_ALLOW_STEAL=false` (opsi lain: `true`).
 
 ### B. Football Tic Tac Toe (Grid 3×3)
-* Papan 3 kriteria baris × 3 kriteria kolom dengan jaminan **100% solvable** (generator mengecek minimal 2 pemain valid di setiap irisan kotak sebelum mengirim papan).
+* Papan 3 kriteria baris × 3 kriteria kolom dengan jaminan *solvable* (generator mengecek minimal 2 pemain valid di setiap irisan kotak sebelum mengirim papan).
 * Mendukung **2 Player (X vs O)** lokal dengan timer 30 detik per giliran dan **Solo Mode** (isi penuh 9 kotak dengan batas 3 nyawa).
 * Menampilkan skor **Rarity (%)** berdasarkan popularitas pemain yang ditebak.
 
@@ -36,35 +34,34 @@ Permainan strategi 2 pemain (**BLUES** vs **REDS**) pada papan heksagonal *point
 
 ## 2. Arsitektur & Struktur Folder
 
-Seluruh validasi jawaban dan generasi papan dijalankan di **sisi server (PHP)** agar kunci jawaban tidak dapat diintip lewat *Inspect Element* browser.
+Seluruh validasi jawaban dan pembuatan papan dijalankan di **sisi server (PHP)** agar kunci jawaban tidak dapat dilihat lewat *Inspect Element* browser.
 
 ```text
 football-games/
-├── README.md                      # Dokumentasi utama proyek & panduan GitHub
-├── AI_HANDOFF.md                  # Konteks teknis ringkas untuk AI developer selanjutnya
+├── README.md                      # Dokumentasi proyek & panduan instalasi
 ├── .gitignore                     # Mengabaikan .env dan file CSV berukuran besar
 ├── .env.example                   # Template konfigurasi DB, aturan game, & API Key
 ├── index.php                      # Halaman utama (Hexagon Battle & Tic Tac Toe)
 ├── config/
 │   ├── env.php                    # Loader file .env tanpa dependensi Composer
 │   ├── database.php               # Koneksi singleton PDO MySQL (UTF8MB4)
-│   └── helpers.php                # Normalisasi nama aksen, pemetaan konfederasi, graf 31-hex, evaluator kriteria
+│   └── helpers.php                # Normalisasi aksen, pemetaan konfederasi, graf 31-hex, evaluator kriteria
 ├── sql/
-│   └── schema.sql                 # Skema lengkap 11 tabel MySQL + indexing skala 100k+ pemain
+│   └── schema.sql                 # Skema 11 tabel MySQL dan indexing relasional
 ├── api/
 │   ├── generate_board.php         # GET  ?game=hexagon|tictactoe — Generator papan solvable
-│   ├── search_player.php          # GET  ?q=kaka&limit=12        — Autocomplete cepat (<50ms)
+│   ├── search_player.php          # GET  ?q=kaka&limit=12        — Pencarian autocomplete pemain
 │   ├── validate_move.php          # POST JSON                    — Validasi jawaban & BFS spread
 │   └── stats.php                  # GET                          — Cek kesiapan & jumlah data DB
 ├── assets/
-│   ├── css/style.css              # UI tema gelap arena sepak bola, HUD, SVG hex, & grid 3x3
+│   ├── css/style.css              # UI tema gelap, HUD, SVG hex, & grid 3x3
 │   └── js/
 │       ├── api.js                 # Wrapper Fetch API & helper ikon kategori
 │       ├── hexagon.js             # State & render SVG papan 31-petak + animasi spread per gelombang
 │       ├── tictactoe.js           # State & aturan Tic Tac Toe (PvP & Solo)
-│       └── app.js                 # Tab switcher, modal autocomplete (debounce 250ms)
+│       └── app.js                 # Tab switcher & modal autocomplete (debounce 250ms)
 ├── scripts/
-│   ├── import_all.php             # Pipeline ETL 8 tahap untuk impor 7 file CSV asli ke MySQL
+│   ├── import_all.php             # Pipeline ETL 8 tahap untuk impor 7 file CSV ke MySQL
 │   └── evaluate_system.php        # Pengujian & diagnostik otomatis database + geometri papan
 ├── cron/
 │   ├── sync_api_football.php      # Cron sinkronisasi transfer berkala via API-Football v3
@@ -78,7 +75,7 @@ football-games/
 
 ## 3. Skema Database (11 Tabel Relasional MySQL)
 
-Didesain di `sql/schema.sql` dengan *character set* `utf8mb4_unicode_ci` dan indeks gabungan (`composite index` + `FULLTEXT`) agar kueri tetap di bawah 50 ms meski menampung 100.000+ pemain:
+Didefinisikan di `sql/schema.sql` dengan *character set* `utf8mb4_unicode_ci` dan indeks gabungan (`composite index` + `FULLTEXT`) untuk mendukung pencarian serta validasi lintas relasi pemain, klub, pelatih, dan trofi:
 
 | # | Tabel | Fungsi Utama |
 | :-: | :--- | :--- |
@@ -88,7 +85,7 @@ Didesain di `sql/schema.sql` dengan *character set* `utf8mb4_unicode_ci` dan ind
 | 4 | `player_teams` | Relasi Many-to-Many riwayat klub pemain (`start_year` – `end_year`) |
 | 5 | `managers` | Daftar pelatih sepak bola |
 | 6 | `manager_teams` | Masa jabatan pelatih di setiap klub (dari `wikidata_managers.csv`) |
-| 7 | `player_managers` | Relasi pemain pernah dilatih pelatih X (dibangun otomatis dari overlap tahun di klub yang sama) |
+| 7 | `player_managers` | Relasi pemain pernah dilatih pelatih X (dibangun dari overlap tahun di klub yang sama) |
 | 8 | `achievements` | Daftar trofi & penghargaan mayor (individu, klub, internasional) |
 | 9 | `player_achievements` | Relasi Many-to-Many pemain & perolehan trofi |
 | 10 | `daily_challenges` | Penyimpanan papan tantangan harian seragam (opsional) |
@@ -100,10 +97,10 @@ Didesain di `sql/schema.sql` dengan *character set* `utf8mb4_unicode_ci` dan ind
 
 | Endpoint | Method | Parameter / Payload | Respons Utama |
 | :--- | :---: | :--- | :--- |
-| `/api/stats.php` | `GET` | — | Status kesiapan DB, jumlah baris per tabel, & konfigurasi aturan Hexagon |
-| `/api/generate_board.php` | `GET` | `?game=hexagon` atau `?game=tictactoe` | JSON papan (31 petak lengkap dengan daftar `neighbors` atau 3 baris × 3 kolom solvable) |
-| `/api/search_player.php` | `GET` | `?q=mbappe&limit=10` | Daftar pemain (nama, negara, tahun lahir, posisi) diurutkan berdasarkan kecocokan prefix & popularitas |
-| `/api/validate_move.php` | `POST` | JSON `{game, player_id, ...}` | Status `valid: true/false`, `claimed_tiles`, `spread_waves` (untuk Hexagon), `rarity_score`, dan profil pemain |
+| `/api/stats.php` | `GET` | — | Status kesiapan DB, jumlah baris per tabel, dan konfigurasi aturan Hexagon |
+| `/api/generate_board.php` | `GET` | `?game=hexagon` atau `?game=tictactoe` | JSON papan (31 petak beserta `neighbors` atau 3 baris × 3 kolom solvable) |
+| `/api/search_player.php` | `GET` | `?q=mbappe&limit=10` | Daftar pemain (nama, negara, tahun lahir, posisi) berdasarkan kecocokan nama & popularitas |
+| `/api/validate_move.php` | `POST` | JSON `{game, player_id, ...}` | Status `valid: true/false`, `claimed_tiles`, `spread_waves` (Hexagon), `rarity_score`, dan profil pemain |
 
 ---
 
@@ -121,11 +118,10 @@ Didesain di `sql/schema.sql` dengan *character set* `utf8mb4_unicode_ci` dan ind
    ```
    Sesuaikan `DB_USER` dan `DB_PASS` di `.env` jika MySQL lokal memakai password.
 2. **Impor skema database (`sql/schema.sql`):**
-   * **Via Terminal / Shell:**
-     ```bash
-     mysql -u root < sql/schema.sql
-     ```
-   * **Atau via phpMyAdmin / HeidiSQL:** Buka tab **Import**, pilih `sql/schema.sql`, lalu jalankan. Database `football_games` beserta 11 tabelnya akan otomatis terbuat.
+   ```bash
+   mysql -u root < sql/schema.sql
+   ```
+   *(Atau melalui menu **Import** di phpMyAdmin / HeidiSQL.)*
 3. **Siapkan 7 file CSV data asli di folder `data/`:**
    Ikuti petunjuk di [`data/DATA_SOURCES.md`](./data/DATA_SOURCES.md) untuk meletakkan:
    * `competitions.csv`, `clubs.csv`, `players.csv`, `transfers.csv` (Kaggle Transfermarkt)
@@ -143,29 +139,3 @@ Didesain di `sql/schema.sql` dengan *character set* `utf8mb4_unicode_ci` dan ind
    ```text
    http://localhost/football-games/
    ```
-
----
-
-## 6. Panduan Push ke GitHub
-
-File `.gitignore` sudah disiapkan agar kredensial `.env` dan file CSV berukuran ratusan MB **tidak ikut terunggah** ke GitHub.
-
-```bash
-cd football-games
-git init
-git add .
-git commit -m "Initial commit: Football Hexagon Battle & Tic Tac Toe (PHP + JS + MySQL)"
-git branch -M main
-git remote add origin https://github.com/USERNAME_KAMU/football-games.git
-git push -u origin main
-```
-
----
-
-## 7. Roadmap Pengembangan Selanjutnya
-
-* [ ] Integrasi **Daily Challenge** menggunakan tabel `daily_challenges` agar papan harian seragam untuk semua pemain.
-* [ ] Halaman **Leaderboard & Match History** untuk mencatat kemenangan dan *rarity score* tertinggi.
-* [ ] Mode **Online Multiplayer (Room Code)** via polling ringan / WebSocket PHP.
-* [ ] Cache logo klub/bendera lokal atau fallback SVG badge agar tampilan petak makin tajam.
-* [ ] Penambahan filter tingkat kesulitan papan (Easy / Normal / Legend) berbasis `popularity_score`.
